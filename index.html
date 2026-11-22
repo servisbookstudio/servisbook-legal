@@ -161,19 +161,19 @@
 <div class="page-header">
   <div class="app-name">ServisBook</div>
   <h1>Privacy Policy</h1>
-  <div class="updated">Last updated: August 1, 2026</div>
+  <div class="updated">Last updated: November 22, 2026</div>
 </div>
 
 <article>
 
   <div class="intro-box">
-    <strong>Short version:</strong> ServisBook stores all your workshop data (clients, service records, photos) exclusively on your device. We never upload your business data to any server. We collect only minimal analytics and crash reports to improve the app.
+    <strong>Short version:</strong> ServisBook stores all your workshop data (clients, service records, photos) exclusively on your device. We never upload your business data to any server. Beyond that we collect only minimal analytics and crash reports to improve the app, the record needed to verify a Premium subscription, and — in the free version — the data Google uses to show advertisements.
   </div>
 
   <!-- 1 -->
   <section>
     <h2>1. Who We Are</h2>
-    <p>ServisBook ("the app", "we", "us") is a workshop management application developed by <strong>Branislav Krstić</strong>. If you have any questions about this Privacy Policy, you can contact us at <a href="mailto:servisbook.studio@gmail.com" style="color:var(--accent)">servisbook.studio@gmail.com</a>.</p>
+    <p>ServisBook ("the app", "we", "us") is a workshop management application developed by <strong>Branislav Krstić</strong>, Ulica Ljubomira Kovačevića 012, 26000 Pančevo, Republic of Serbia. The developer is the data controller for the data described in this policy. If you have any questions about this Privacy Policy, you can contact us at <a href="mailto:servisbook.studio@gmail.com" style="color:var(--accent)">servisbook.studio@gmail.com</a>.</p>
   </section>
 
   <!-- 2 -->
@@ -187,7 +187,7 @@
       <li>Company information (name, address, working hours, workstations)</li>
       <li>Reminder schedules and notification settings</li>
     </ul>
-    <p>You have full control over this data. You can delete it at any time by clearing the app's data or uninstalling the app.</p>
+    <p>You have full control over this data. You can delete all of it at any time from <strong>Settings → Account → Delete All Data</strong>, by clearing the app's storage, or by uninstalling the app.</p>
   </section>
 
   <!-- 3 -->
@@ -212,14 +212,24 @@
           <td>Identifying and fixing bugs and crashes</td>
         </tr>
         <tr>
-          <td>Purchase token + anonymous device ID</td>
+          <td>Anonymous account ID<br><small style="color:var(--muted)">(a Firebase user ID, created without name, email or password)</small></td>
+          <td>Firebase Authentication<br><small style="color:var(--muted)">Google LLC</small></td>
+          <td>Giving the app an anonymous identity so your Premium subscription can be recognised; it is not linked to any personal identifier</td>
+        </tr>
+        <tr>
+          <td>Subscription record<br><small style="color:var(--muted)">(purchase token, anonymous account ID, product ID, platform, app version, purchase date, subscription status, and a gift-code label if a gift code was used)</small></td>
           <td>Firebase Firestore<br><small style="color:var(--muted)">Google LLC</small></td>
           <td>Verifying Premium subscription status; fraud prevention</td>
         </tr>
         <tr>
+          <td>Device integrity token</td>
+          <td>Firebase App Check (Play Integrity)<br><small style="color:var(--muted)">Google LLC</small></td>
+          <td>Confirming that requests come from a genuine, unmodified installation of the app; abuse and fraud prevention</td>
+        </tr>
+        <tr>
           <td>Ad interaction data</td>
           <td>Google AdMob<br><small style="color:var(--muted)">Google LLC</small></td>
-          <td>Displaying relevant advertisements in the free version</td>
+          <td>Displaying advertisements in the free version — see section 6</td>
         </tr>
       </tbody>
     </table>
@@ -239,11 +249,6 @@
     </div>
 
     <div class="perm-block">
-      <div class="perm-name">READ_CALL_LOG &amp; READ_PHONE_STATE</div>
-      <div class="perm-desc">Used only when you tap "Import from call log" inside the Add Client screen. The app reads your last 20 incoming calls and displays them in a selection list so you can quickly add a caller as a new client. No call log data is stored beyond the form field, and none is transmitted anywhere.</div>
-    </div>
-
-    <div class="perm-block">
       <div class="perm-name">CAMERA</div>
       <div class="perm-desc">Used to photograph equipment before and after service. Photos are saved locally on your device only.</div>
     </div>
@@ -254,7 +259,7 @@
     </div>
 
     <div class="perm-block">
-      <div class="perm-name">POST_NOTIFICATIONS · SCHEDULE_EXACT_ALARM · USE_EXACT_ALARM</div>
+      <div class="perm-name">POST_NOTIFICATIONS · SCHEDULE_EXACT_ALARM</div>
       <div class="perm-desc">Used to deliver service reminders at the exact time you schedule them. All reminder data stays on your device.</div>
     </div>
 
@@ -262,24 +267,34 @@
       <div class="perm-name">RECEIVE_BOOT_COMPLETED</div>
       <div class="perm-desc">Used to re-schedule your reminders after the device restarts, so you don't miss notifications.</div>
     </div>
+
+    <div class="perm-block">
+      <div class="perm-name">INTERNET</div>
+      <div class="perm-desc">Used only for the purposes listed in section 3 — verifying your subscription, anonymous analytics and crash reports, and advertisements in the free version. Your workshop data is never sent anywhere.</div>
+    </div>
+
+    <p>These are all the permissions the app declares. ServisBook does <strong>not</strong> request access to your location, call log, phone state, SMS, or files outside the app.</p>
   </section>
 
   <!-- 5 -->
   <section>
     <h2>5. In-App Purchases</h2>
-    <p>ServisBook offers an optional Premium subscription processed entirely by Google Play. We do not collect or store your payment details. When a purchase is completed, Google Play provides us with a purchase token, which we store alongside an anonymous device ID in Firebase Firestore solely to verify your subscription status and prevent fraud.</p>
+    <p>ServisBook offers an optional Premium subscription processed entirely by Google Play. We do not collect or store your payment details. When a purchase is completed, Google Play provides us with a purchase token. We store that token in Firebase Firestore together with your anonymous account ID, the product ID, the platform, the app version, the purchase date and the current subscription status — solely to verify your subscription status and to prevent fraud. If Premium was activated with a gift code, the code label is stored as well.</p>
   </section>
 
   <!-- 6 -->
   <section>
     <h2>6. Advertising</h2>
-    <p>The free version of ServisBook displays banner advertisements provided by Google AdMob. Google may use data about your device and app interactions to show relevant ads. You can learn more about Google's advertising practices at <a href="https://policies.google.com/privacy" style="color:var(--accent)">policies.google.com/privacy</a>. Premium subscribers do not see advertisements.</p>
+    <p>The free version of ServisBook displays banner advertisements provided by Google AdMob. Premium subscribers do not see advertisements.</p>
+    <p><strong>Advertising partners.</strong> Google and third-party advertising partners may process data about your device and your interactions with ads. Where personalised advertising is used, that processing can include device identifiers and, depending on the partner, location data derived by those partners. The number of partners and their identities are set by Google and can change over time; the current list is shown inside the consent dialog described below. You can learn more about Google's advertising practices at <a href="https://policies.google.com/privacy" style="color:var(--accent)">policies.google.com/privacy</a>.</p>
+    <p><strong>Your choice.</strong> In the European Economic Area, the United Kingdom, Switzerland and in certain US states, the app shows Google's consent dialog before personalised advertising is used, and your choice is recorded. You can change or withdraw that choice at any time in <strong>Settings → About the app → Ad privacy settings</strong>. If you decline, you will still see advertisements, but they will not be personalised.</p>
+    <p><strong>Location.</strong> ServisBook itself does not request or use any location permission, and it does not collect your location. Any location data referred to in the consent dialog is data that advertising partners derive on their own, not data the app sends them.</p>
   </section>
 
   <!-- 7 -->
   <section>
     <h2>7. Data Retention</h2>
-    <p>Data stored on your device remains there until you delete it or uninstall the app. Anonymous analytics data collected by Firebase is retained according to Google's standard retention policies (up to 14 months for Analytics). Subscription records in Firebase Firestore are retained while your subscription is active and for a reasonable period afterward for fraud-prevention purposes.</p>
+    <p>Data stored on your device remains there until you delete it or uninstall the app. Anonymous analytics data collected by Firebase is retained according to Google's standard retention policies (up to 14 months for Analytics, up to 90 days for Crashlytics). Subscription records in Firebase Firestore are retained while your subscription is active, and then for up to 90 days after the subscription expires or after you ask us to delete the record — whichever is later — for fraud-prevention purposes. Device integrity tokens used by App Check are short-lived and are not stored by us.</p>
   </section>
 
   <!-- 8 -->
@@ -288,9 +303,10 @@
     <p>Depending on your location, you may have the following rights regarding your personal data:</p>
     <ul>
       <li><strong>Access:</strong> You can view all data the app stores by browsing within the app itself.</li>
-      <li><strong>Deletion:</strong> You can delete all local data by clearing the app's storage or uninstalling the app. To request deletion of any data held by our services (such as subscription records), contact us at the address below.</li>
-      <li><strong>Portability:</strong> The app includes a backup &amp; restore feature so you can export your data at any time.</li>
-      <li><strong>Opt-out of analytics:</strong> You can disable Firebase Analytics data collection by adjusting your device's advertising settings.</li>
+      <li><strong>Deletion:</strong> You can delete everything stored on your device from <strong>Settings → Account → Delete All Data</strong>, or by uninstalling the app. Neither action deletes the subscription record held in Firebase Firestore, which is kept as described in section 7; to have that record deleted, contact us using the details in section 11.</li>
+      <li><strong>Portability:</strong> The app includes a backup &amp; restore feature. You choose where the backup file is saved — if you save it to a cloud location such as Google Drive, the file leaves your device and is then covered by that service's own terms.</li>
+      <li><strong>Analytics and crash reports:</strong> Collection by Firebase Analytics and Crashlytics stays switched off until you accept the Terms of Use and this Privacy Policy when you first open the app. The app does not currently offer a way to switch collection off again afterwards; if you no longer want this data collected, you can uninstall the app, or contact us using the details in section 11.</li>
+      <li><strong>Advertising consent:</strong> Where the consent dialog described in section 6 applies, you can change or withdraw your choice at any time in <strong>Settings → About the app → Ad privacy settings</strong>.</li>
     </ul>
     <p>For requests related to your rights under GDPR or other applicable privacy laws, please contact us and we will respond within 30 days.</p>
   </section>
@@ -313,6 +329,7 @@
     <div class="contact-box">
       <p><strong>Branislav Krstić</strong><br>
       Developer of ServisBook<br>
+      Address: Ulica Ljubomira Kovačevića 012, 26000 Pančevo, Republic of Serbia<br>
       Email: <a href="mailto:servisbook.studio@gmail.com">servisbook.studio@gmail.com</a></p>
       <p style="margin-top:10px; font-size:14px; color:var(--muted)">We aim to respond to all privacy-related inquiries within 30 days.</p>
     </div>

@@ -109,12 +109,12 @@
 <article>
 
   <section>
-    <h2>How to Delete Your Account</h2>
-    <p>You can delete your ServisBook account and all associated data directly within the app. Follow these steps:</p>
+    <h2>How to Delete Your Data in the App</h2>
+    <p>Everything ServisBook keeps on your device — including your local user account — can be deleted from inside the app. Follow these steps:</p>
     <div class="step-box">
       <div class="step">
         <div class="step-num">1</div>
-        <div class="step-text">Open <strong>ServisBook</strong> on your device and log in.</div>
+        <div class="step-text">Open <strong>ServisBook</strong> on your device and sign in.</div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
@@ -122,14 +122,15 @@
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <div class="step-text">Scroll down to the <strong>Account</strong> section and tap <code>Delete Account</code>.</div>
+        <div class="step-text">Tap <strong>Account</strong>, then scroll down to <code>Delete All Data</code>.</div>
       </div>
       <div class="step">
         <div class="step-num">4</div>
-        <div class="step-text">Confirm the deletion when prompted. This action is <strong>permanent and cannot be undone</strong>.</div>
+        <div class="step-text">Confirm the deletion when prompted. This action is <strong>permanent and cannot be undone</strong>. The app then closes, and it starts empty the next time you open it.</div>
       </div>
     </div>
     <p>Alternatively, you can remove all data by <strong>uninstalling the app</strong> from your device. Because all business data is stored only on your device, uninstalling removes it completely and permanently.</p>
+    <p><strong>What this does not do.</strong> This action deletes the data on your device. It does <strong>not</strong> delete the subscription record held in Firebase Firestore, and it does not remove the anonymous account that record is attached to — both are described in the table below, and they are kept so that a paid subscription can still be recognised and so that purchases cannot be re-used fraudulently. To have that record deleted as well, send us a request by email, as described at the bottom of this page.</p>
   </section>
 
   <section>
@@ -137,7 +138,7 @@
     <div class="overflow-x">
       <table class="data-table">
         <thead>
-          <tr><th>Data type</th><th>Where stored</th><th>On account deletion</th></tr>
+          <tr><th>Data type</th><th>Where stored</th><th>When you use "Delete All Data"</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -161,9 +162,14 @@
             <td><span class="badge-deleted">Deleted immediately</span></td>
           </tr>
           <tr>
-            <td>Subscription record &amp; anonymous device ID</td>
+            <td>Local user account (user name, password, recovery code)</td>
+            <td>Your device only</td>
+            <td><span class="badge-deleted">Deleted immediately</span></td>
+          </tr>
+          <tr>
+            <td>Subscription record &amp; anonymous account ID</td>
             <td>Firebase Firestore (Google LLC)</td>
-            <td><span class="badge-retained">Retained while subscription is active</span>, then deleted within 90 days after the subscription expires or account deletion is requested, whichever is later</td>
+            <td><span class="badge-retained">Not deleted by this action.</span> Retained while the subscription is active, then deleted within 90 days after the subscription expires or after you request deletion by email, whichever is later</td>
           </tr>
           <tr>
             <td>Anonymous crash reports &amp; diagnostics</td>
@@ -185,6 +191,7 @@
     <p>If you are unable to access the app or prefer to request deletion by email, contact us at the address below. We will process your request and confirm deletion within <strong>30 days</strong>.</p>
     <div class="contact-box">
       <p><strong>Branislav Krstić</strong> — Developer of ServisBook</p>
+      <p>Address: Ulica Ljubomira Kovačevića 012, 26000 Pančevo, Republic of Serbia</p>
       <p>Email: <a href="mailto:servisbook.studio@gmail.com">servisbook.studio@gmail.com</a></p>
     </div>
   </section>
